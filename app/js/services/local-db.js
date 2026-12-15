@@ -29,6 +29,9 @@ function seedData() {
     settings: {
       payout_threshold: '200', baseline_mode: '0', funding_active: '1', flag_jump_multiple: '3',
       demo_otp: '482619', station_hotline: '[STATION HOTLINE]',
+      admin_name: 'City Admin',
+      carbon_factor_kg_co2e_per_kg: '0.5800',
+      carbon_registry: 'Demo Carbon Registry',
     },
     rates: [{ id: 1, effective_at: '2026-01-01 00:00:00', clean: 0.60, minor: null, existing_bonus: null, changed_by: 'Seed data' }],
     stations: [{ id: 1, name: 'Baguio Public Market' }],
@@ -98,7 +101,20 @@ function seedData() {
       ['S-0302', 'WasteLedger: Hindi naaprubahan ang aplikasyon mo. Dahilan: Sample reason: could not be confirmed in person.', { days: 4 }],
     ].map(([supplierId, body, when], i) => ({ id: i + 1, supplier_id: supplierId, direction: 'out', body, read_at: null, created_at: ago(when) })),
     calibration_logs: [],
-    audit_log: [],
+    carbon_credits: [
+      { id: 1, credit_no: 'CC-DEMO-0001', period_start: ago({ days: 30 }).slice(0, 10), period_end: dbNow().slice(0, 10),
+        basis_kg: 142.0, factor_kg_co2e_per_kg: 0.5800, tonnes_co2e: 0.0824, status: 'issued',
+        registry_ref: 'DEMO-CC-0001', notes: 'Sample batch from verified, composted loads.', created_by: 'Seed data',
+        created_at: ago({ days: 1 }), verified_by: 'Seed data', verified_at: ago({ days: 1 }),
+        issued_by: 'Seed data', issued_at: ago({ days: 1 }) },
+    ],
+    carbon_credit_dropoffs: [{ credit_id: 1, dropoff_id: 3 }, { credit_id: 1, dropoff_id: 6 }],
+    carbon_credit_events: [],
+    audit_log: [
+      { id: 1, actor: 'Seed data', action: 'install', detail: 'Demo database created', created_at: ago({ days: 2 }) },
+      { id: 2, actor: 'staff 1', action: 'sign_in', detail: 'Kuya Jun signed in', created_at: ago({ days: 1 }) },
+      { id: 3, actor: 'Seed data', action: 'carbon_credit', detail: 'Sample carbon credit issued', created_at: ago({ days: 1 }) },
+    ],
   };
   // Next id for each table, like AUTO_INCREMENT.
   data.seq = {};

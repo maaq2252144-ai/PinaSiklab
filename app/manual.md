@@ -51,6 +51,7 @@ Edit `seedData()` in `js/services/local-db.js`. Staff are in `staff` (name and P
 | Kuya Jun, station staff | PIN `1234` | Station app |
 | Ate Carmen, station staff | PIN `5678` | Station app |
 | Kuya Dante, station staff | PIN `2468` | Station app |
+| City Admin | PIN `9999` | Static Netlify City Admin demo |
 | Demo Controls | No login | Stand-in for City Admin |
 
 Every supplier uses the SMS code `482619`, which the app shows on screen.

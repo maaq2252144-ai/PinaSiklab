@@ -56,7 +56,8 @@ app/
 | Kuya Jun, station staff | PIN `1234` | Station app |
 | Ate Carmen, station staff | PIN `5678` | Station app |
 | Kuya Dante, station staff | PIN `2468` | Station app |
-| Demo Controls | No login | Stand-in for City Admin |
+| City Admin | PIN `9999` | Static Netlify City Admin demo |
+| Demo Controls | No login | Stand-in for admin tools |
 
 Every supplier uses the SMS code `482619`, which the app shows on screen.
 
